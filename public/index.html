@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ARNAB × VM // Bytecode Compiler & Mark-Sweep GC Studio</title>
+  <style>
+    body { margin: 0; background: #070b14; color: #e2e8f0; font-family: ui-monospace, monospace; }
+    header { padding: 16px 24px; border-bottom: 1px solid #1e293b; display: flex; justify-content: space-between; }
+    h1 { margin: 0; font-size: 18px; color: #a855f7; letter-spacing: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 20px; }
+    textarea { width: 100%; height: 260px; background: #0f172a; color: #38bdf8; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: inherit; }
+    pre { background: #0f172a; border: 1px solid #1e293b; border-radius: 8px; padding: 12px; max-height: 260px; overflow: auto; }
+    button { background: #a855f7; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header><h1>ARNAB × VM // BYTECODE COMPILER &amp; MARK-SWEEP GC</h1><button onclick="runCode()">Compile &amp; Execute</button></header>
+  <div class="grid">
+    <div><h3>Source Code</h3><textarea id="src">let i = 0;
+let sum = 0;
+while (i < 10) {
+  let temp = arr(i, i * 2, i * 3);
+  sum = sum + temp[2];
+  i = i + 1;
+}
+print(sum);</textarea></div>
+    <div><h3>VM Output, Bytecode &amp; GC Telemetry</h3><pre id="out">Click Compile &amp; Execute...</pre></div>
+  </div>
+  <script>
+    async function runCode() {
+      const r = await fetch('/api/exec', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ source: document.getElementById('src').value }) });
+      document.getElementById('out').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    runCode();
+  </script>
+</body>
+</html>

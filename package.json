@@ -1,0 +1,11 @@
+{
+  "name": "arnab-x-vm",
+  "version": "1.0.0",
+  "description": "ARNAB × VM — Zero-Dependency Bytecode Compiler, Stack Virtual Machine & Mark-and-Sweep Garbage Collector",
+  "type": "module",
+  "scripts": {
+    "start": "node vm/server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": { "node": ">=22" }
+}
