@@ -21,6 +21,10 @@ test('Compiler + VM executes loops, arrays, conditionals, and Mark-and-Sweep GC 
   const res = vm.run(prog);
   assert.deepEqual(res.stdout, [23 + 24 + 25 + 26]);
   assert.ok(res.heapStats.collections >= 3);
-  assert.ok(res.heapStats.freed >= 20);
-  assert.equal(res.liveObjects, 0);
+  assert.equal(res.heapStats.freed, 24);
+  assert.equal(res.liveObjects, 1);
+
+  const prog2 = compile(src + '\ngarbage = 0;');
+  const vm2 = new VirtualMachine({ gcThreshold: 4 });
+  assert.equal(vm2.run(prog2).liveObjects, 0);
 });
