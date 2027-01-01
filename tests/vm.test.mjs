@@ -7,8 +7,9 @@ test('Compiler + VM executes loops, arrays, conditionals, and Mark-and-Sweep GC 
   const src = `
     let i = 0;
     let total = 0;
+    let garbage = 0;
     while (i < 25) {
-      let garbage = arr(i, i + 1, i + 2);
+      garbage = arr(i, i + 1, i + 2);
       if (i > 20) {
         total = total + garbage[2];
       }
